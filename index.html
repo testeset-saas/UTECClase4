@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio Interactivo de Criptografía Aplicada</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white font-inter">
+    <!-- Navegación -->
+    <nav id="navbar" class="fixed top-0 w-full bg-gray-800/90 backdrop-blur-sm z-50 border-b border-cyan-500/20">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-lock text-cyan-400 text-2xl"></i>
+                    <h1 class="text-xl font-bold text-cyan-300">Lab Criptografía</h1>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#inicio" class="nav-link hover:text-cyan-400 transition-colors">Inicio</a>
+                    <a href="#conceptos" class="nav-link hover:text-cyan-400 transition-colors">Conceptos</a>
+                    <a href="#ejercicios" class="nav-link hover:text-cyan-400 transition-colors">Ejercicios</a>
+                    <a href="#laboratorios" class="nav-link hover:text-cyan-400 transition-colors">Laboratorios</a>
+                    <a href="#caso-practico" class="nav-link hover:text-cyan-400 transition-colors">Caso</a>
+                </div>
+                <button id="menu-toggle" class="md:hidden text-cyan-400">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Menú móvil -->
+    <div id="mobile-menu" class="hidden fixed top-16 right-0 w-64 bg-gray-800 border-l border-b border-cyan-500/20 z-40">
+        <div class="flex flex-col p-4 space-y-3">
+            <a href="#inicio" class="nav-link py-2 hover:text-cyan-400 transition-colors">Inicio</a>
+            <a href="#conceptos" class="nav-link py-2 hover:text-cyan-400 transition-colors">Conceptos</a>
+            <a href="#ejercicios" class="nav-link py-2 hover:text-cyan-400 transition-colors">Ejercicios</a>
+            <a href="#laboratorios" class="nav-link py-2 hover:text-cyan-400 transition-colors">Laboratorios</a>
+            <a href="#caso-practico" class="nav-link py-2 hover:text-cyan-400 transition-colors">Caso</a>
+        </div>
+    </div>
+
+    <!-- Sección 1: Portada -->
+    <section id="inicio" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.1),transparent_50%)]"></div>
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <div class="mb-8">
+                <i class="fas fa-shield-alt text-6xl text-cyan-400 mb-6 animate-pulse"></i>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+                Laboratorio Interactivo
+            </h1>
+            <h2 class="text-2xl md:text-3xl text-gray-300 mb-8 font-light">
+                de Criptografía Aplicada
+            </h2>
+            <p class="text-lg text-gray-400 mb-12 max-w-3xl mx-auto leading-relaxed">
+                Domina los fundamentos de la criptografía moderna mediante ejercicios prácticos y laboratorios guiados. 
+                Desde hash y firmas digitales hasta TLS 1.3 y análisis de certificados reales.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="scrollToSection('conceptos')" class="px-8 py-3 bg-cyan-600 hover:bg-cyan-700 rounded-lg font-semibold transition-all transform hover:scale-105">
+                    <i class="fas fa-rocket mr-2"></i>Comenzar Laboratorio
+                </button>
+                <button onclick="scrollToSection('laboratorios')" class="px-8 py-3 border border-cyan-500 text-cyan-400 hover:bg-cyan-500 hover:text-gray-900 rounded-lg font-semibold transition-all">
+                    <i class="fas fa-flask mr-2"></i>Ver Laboratorios
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 2: Introducción -->
+    <section id="introduccion" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <i class="fas fa-info-circle text-4xl text-cyan-400 mb-4"></i>
+                    <h2 class="text-4xl font-bold mb-4 text-cyan-300">Introducción</h2>
+                </div>
+                <div class="bg-gray-700 rounded-lg p-8 border border-cyan-500/20">
+                    <p class="text-lg text-gray-300 mb-6 leading-relaxed">
+                        Bienvenido al laboratorio práctico de criptografía aplicada. Este taller está diseñado para que 
+                        experimentes directamente con los mecanismos criptográficos fundamentales que protegen nuestra 
+                        información digital.
+                    </p>
+                    <div class="grid md:grid-cols-3 gap-6 mt-8">
+                        <div class="text-center p-4 bg-gray-600 rounded-lg">
+                            <i class="fas fa-clock text-2xl text-cyan-400 mb-3"></i>
+                            <h4 class="font-semibold text-cyan-300">Duración</h4>
+                            <p class="text-gray-400">3-4 horas</p>
+                        </div>
+                        <div class="text-center p-4 bg-gray-600 rounded-lg">
+                            <i class="fas fa-tools text-2xl text-cyan-400 mb-3"></i>
+                            <h4 class="font-semibold text-cyan-300">Herramientas</h4>
+                            <p class="text-gray-400">OpenSSL, navegador web</p>
+                        </div>
+                        <div class="text-center p-4 bg-gray-600 rounded-lg">
+                            <i class="fas fa-target text-2xl text-cyan-400 mb-3"></i>
+                            <h4 class="font-semibold text-cyan-300">Objetivo</h4>
+                            <p class="text-gray-400">Dominar criptografía práctica</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 3: Objetivo -->
+    <section id="objetivo" class="py-20 bg-gradient-to-r from-gray-800 to-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <i class="fas fa-bullseye text-4xl text-cyan-400 mb-4"></i>
+                <h2 class="text-4xl font-bold mb-8 text-cyan-300">Objetivo del Laboratorio</h2>
+                <div class="bg-gray-700 rounded-lg p-8 border border-cyan-500/20">
+                    <p class="text-xl text-gray-300 mb-6 leading-relaxed">
+                        Al finalizar este laboratorio, serás capaz de:
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-6 text-left">
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3">
+                                <i class="fas fa-check-circle text-cyan-400 mt-1"></i>
+                                <p>Implementar y verificar funciones hash seguras</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <i class="fas fa-check-circle text-cyan-400 mt-1"></i>
+                                <p>Utilizar cifrado simétrico y asimétrico apropiadamente</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <i class="fas fa-check-circle text-cyan-400 mt-1"></i>
+                                <p>Distinguir entre modos de cifrado seguros y débiles</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3">
+                                <i class="fas fa-check-circle text-cyan-400 mt-1"></i>
+                                <p>Crear y verificar firmas digitales con OpenSSL</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <i class="fas fa-check-circle text-cyan-400 mt-1"></i>
+                                <p>Analizar certificados TLS de sitios web reales</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <i class="fas fa-check-circle text-cyan-400 mt-1"></i>
+                                <p>Aplicar buenas prácticas de criptografía</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 4: Conceptos a practicar -->
+    <section id="conceptos" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <i class="fas fa-list-check text-4xl text-cyan-400 mb-4"></i>
+                    <h2 class="text-4xl font-bold mb-4 text-cyan-300">Conceptos a Practicar</h2>
+                    <p class="text-gray-400 text-lg">Los fundamentos criptográficos esenciales</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-gray-700 rounded-lg p-6 border border-cyan-500/20 hover:border-cyan-400 transition-all group">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-hashtag text-3xl text-cyan-400 group-hover:text-cyan-300"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-cyan-300 mb-2 text-center">Hash</h3>
+                        <p class="text-gray-400 text-sm text-center">Funciones unidireccionales SHA-256, SHA-3</p>
+                    </div>
+                    <div class="bg-gray-700 rounded-lg p-6 border border-cyan-500/20 hover:border-cyan-400 transition-all group">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-key text-3xl text-cyan-400 group-hover:text-cyan-300"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-cyan-300 mb-2 text-center">Cifrado Simétrico</h3>
+                        <p class="text-gray-400 text-sm text-center">AES, ChaCha20 con modos seguros</p>
+                    </div>
+                    <div class="bg-gray-700 rounded-lg p-6 border border-cyan-500/20 hover:border-cyan-400 transition-all group">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-exchange-alt text-3xl text-cyan-400 group-hover:text-cyan-300"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-cyan-300 mb-2 text-center">Cifrado Asimétrico</h3>
+                        <p class="text-gray-400 text-sm text-center">RSA, ECC para intercambio seguro</p>
+                    </div>
+                    <div class="bg-gray-700 rounded-lg p-6 border border-cyan-500/20 hover:border-cyan-400 transition-all group">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-signature text-3xl text-cyan-400 group-hover:text-cyan-300"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-cyan-300 mb-2 text-center">Firma Digital</h3>
+                        <p class="text-gray-400 text-sm text-center">RSA, ECDSA para autenticidad</p>
+                    </div>
+                    <div class="bg-gray-700 rounded-lg p-6 border border-cyan-500/20 hover:border-cyan-400 transition-all group">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-layer-group text-3xl text-cyan-400 group-hover:text-cyan-300"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-cyan-300 mb-2 text-center">Modos de Cifrado</h3>
+                        <p class="text-gray-400 text-sm text-center">ECB, CBC, CTR, GCM comparados</p>
+                    </div>
+                    <div class="bg-gray-700 rounded-lg p-6 border border-cyan-500/20 hover:border-cyan-400 transition-all group">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-random text-3xl text-cyan-400 group-hover:text-cyan-300"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-cyan-300 mb-2 text-center">IV y Nonce</h3>
+                        <p class="text-gray-400 text-sm text-center">Valores únicos para seguridad</p>
+                    </div>
+                    <div class="bg-gray-700 rounded-lg p-6 border border-cyan-500/20 hover:border-cyan-400 transition-all group">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-lock text-3xl text-cyan-400 group-hover:text-cyan-300"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-cyan-300 mb-2 text-center">TLS 1.3</h3>
+                        <p class="text-gray-400 text-sm text-center">Protocolo seguro actualizado</p>
+                    </div>
+                    <div class="bg-gray-700 rounded-lg p-6 border border-cyan-500/20 hover:border-cyan-400 transition-all group">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-certificate text-3xl text-cyan-400 group-hover:text-cyan-300"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-cyan-300 mb-2 text-center">Certificados y PKI</h3>
+                        <p class="text-gray-400 text-sm text-center">Infraestructura de confianza</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 5: Pregunta de activación -->
+    <section id="activacion" class="py-20 bg-gradient-to-r from-gray-900 to-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <i class="fas fa-question-circle text-4xl text-cyan-400 mb-4"></i>
+                    <h2 class="text-4xl font-bold mb-4 text-cyan-300">Pregunta de Activación</h2>
+                </div>
+                <div class="bg-gray-700 rounded-lg p-8 border border-cyan-500/20">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-semibold text-gray-300 mb-4">¿Qué tan seguro es tu correo electrónico?</h3>
+                        <p class="text-gray-400 text-lg">
+                            Piensa en la información que envías por email diariamente: contraseñas, documentos, datos personales...
+                        </p>
+                    </div>
+                    <div class="bg-gray-600 rounded-lg p-6 mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-cyan-300 font-semibold">Nivel de seguridad percibido:</span>
+                            <div id="security-level" class="text-2xl font-bold text-yellow-400">🤔 No estoy seguro</div>
+                        </div>
+                        <input type="range" id="security-slider" min="1" max="10" value="5" 
+                               class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                        <div class="flex justify-between text-sm text-gray-400 mt-2">
+                            <span>Muy inseguro</span>
+                            <span>Extremadamente seguro</span>
+                        </div>
+                    </div>
+                    <div id="security-feedback" class="hidden">
+                        <div class="bg-cyan-900/30 border border-cyan-500/30 rounded-lg p-4 mb-4">
+                            <h4 class="text-cyan-300 font-semibold mb-2">Al finalizar este laboratorio:</h4>
+                            <ul class="text-gray-300 space-y-1">
+                                <li>• Entenderás cómo proteger realmente tus comunicaciones</li>
+                                <li>• Sabrás identificar cuando una conexión es segura</li>
+                                <li>• Podrás verificar la autenticidad de mensajes y documentos</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button id="continue-btn" onclick="showSecurityFeedback()" class="w-full py-3 bg-cyan-600 hover:bg-cyan-700 rounded-lg font-semibold transition-all">
+                        Continuar →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 6: Conceptos mínimos -->
+    <section id="conceptos-minimos" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <i class="fas fa-graduation-cap text-4xl text-cyan-400 mb-4"></i>
+                    <h2 class="text-4xl font-bold mb-4 text-cyan-300">Conceptos Mínimos</h2>
+                    <p class="text-gray-400 text-lg">Los pilares fundamentales de la criptografía</p>
+                </div>
+                
+                <div class="grid lg:grid-cols-2 gap-8 mb-12">
+                    <!-- Conceptos básicos -->
+                    <div class="bg-gray-700 rounded-lg p-8 border border-cyan-500/20">
+                        <h3 class="text-2xl font-semibold text-cyan-300 mb-6">Conceptos Clave</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <i class="fas fa-hashtag text-cyan-400 text-xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-300">Hash</h4>
+                                    <p class="text-gray-400 text-sm">Función unidireccional que produce un resumen único de datos. SHA-256 genera 256 bits.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <i class="fas fa-key text-cyan-400 text-xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-300">Cifrado</h4>
+                                    <p class="text-gray-400 text-sm">Transformación de datos legibles en texto cifrado usando algoritmos matemáticos.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <i class="fas fa-signature text-cyan-400 text-xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-300">Firma Digital</h4>
+                                    <p class="text-gray-400 text-sm">Garantiza autenticidad e integridad usando criptografía asimétrica.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <i class="fas fa-random text-cyan-400 text-xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-300">IV / Nonce</h4>
+                                    <p class="text-gray-400 text-sm">Valores únicos que aseguran que el mismo mensaje produzca cifrados diferentes.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Error frecuente -->
+                    <div class="bg-red-900/20 border border-red-500/30 rounded-lg p-8">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-exclamation-triangle text-red-400 text-2xl mr-3"></i>
+                            <h3 class="text-xl font-semibold text-red-300">Error Frecuente</h3>
+                        </div>
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-gray-300 mb-2">"El cifrado garantiza autenticidad"</h4>
+                            <p class="text-gray-400 text-sm mb-4">
+                                Muchos desarrolladores creen que cifrar datos automáticamente garantiza que no han sido modificados.
+                            </p>
+                        </div>
+                        <div class="bg-red-900/30 rounded-lg p-4 mb-4">
+                            <h5 class="text-red-300 font-semibold mb-2">Realidad:</h5>
+                            <p class="text-gray-300 text-sm">
+                                El cifrado solo proporciona confidencialidad. Para garantizar integridad necesitas:
+                            </p>
+                            <ul class="text-gray-400 text-sm mt-2 space-y-1">
+                                <li>• Funciones hash (SHA-256)</li>
+                                <li>• Códigos de autenticación de mensajes (HMAC)</li>
+                                <li>• Firmas digitales</li>
+                            </ul>
+                        </div>
+                        <div class="text-center">
+                            <button onclick="showEncryptionDemo()" class="px-4 py-2 bg-red-600 hover:bg-red-700 rounded text-sm font-semibold transition-all">
+                                Ver Demo de Ataque
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 7-11: Ejercicios Interactivos -->
+    <section id="ejercicios" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <i class="fas fa-puzzle-piece text-4xl text-cyan-400 mb-4"></i>
+                    <h2 class="text-4xl font-bold mb-4 text-cyan-300">Ejercicios Interactivos</h2>
+                    <p class="text-gray-400 text-lg">Aplica tus conocimientos en ejercicios prácticos</p>
+                </div>
+
+                <!-- Ejercicio 1 -->
+                <div id="ejercicio1" class="bg-gray-800 rounded-lg p-8 mb-8 border border-cyan-500/20">
+                    <div class="flex items-center mb-6">
+                        <span class="bg-cyan-600 text-white px-3 py-1 rounded-full text-sm font-semibold mr-4">Ejercicio 1</span>
+                        <h3 class="text-2xl font-semibold text-cyan-300">Selección de Mecanismo Criptográfico</h3>
+                    </div>
+                    <p class="text-gray-300 mb-6">
+                        Para cada escenario, selecciona el mecanismo criptográfico más apropiado:
+                    </p>
+                    <div class="space-y-4">
+                        <div class="bg-gray-700 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-300 mb-2">Escenario A: Almacenar contraseñas en base de datos</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                <button onclick="selectAnswer(1, 'A', 'hash')" class="answer-btn p-3 bg-gray-600 hover:bg-gray-500 rounded text-left transition-all">
+                                    <strong>Hash + Salt</strong><br>
+                                    <span class="text-sm text-gray-400">SHA-256 con salt único</span>
+                                </button>
+                                <button onclick="selectAnswer(1, 'A', 'encrypt')" class="answer-btn p-3 bg-gray-600 hover:bg-gray-500 rounded text-left transition-all">
+                                    <strong>Cifrado AES</strong><br>
+                                    <span class="text-sm text-gray-400">Cifrado simétrico reversible</span>
+                                </button>
+                                <button onclick="selectAnswer(1, 'A', 'sign')" class="answer-btn p-3 bg-gray-600 hover:bg-gray-500 rounded text-left transition-all">
+                                    <strong>Firma Digital</strong><br>
+                                    <span class="text-sm text-gray-400">RSA para autenticidad</span>
+                                </button>
+                            </div>
+                            <div id="feedback-1-A" class="mt-3 hidden"></div>
+                        </div>
+                        <!-- Más escenarios... -->
+                    </div>
+                </div>
+
+                <!-- Ejercicio 2: Cifrado Simétrico -->
+                <div id="ejercicio2" class="bg-gray-800 rounded-lg p-8 mb-8 border border-cyan-500/20">
+                    <div class="flex items-center mb-6">
+                        <span class="bg-cyan-600 text-white px-3 py-1 rounded-full text-sm font-semibold mr-4">Ejercicio 2</span>
+                        <h3 class="text-2xl font-semibold text-cyan-300">Simulación de Cifrado Simétrico</h3>
+                    </div>
+                    <div class="grid lg:grid-cols-2 gap-8">
+                        <div>
+                            <label class="block text-gray-300 mb-2">Texto a cifrar:</label>
+                            <input type="text" id="plaintext" placeholder="Ingresa texto para cifrar" 
+                                   class="w-full p-3 bg-gray-700 border border-gray-600 rounded text-white mb-4">
+                            
+                            <label class="block text-gray-300 mb-2">Clave (mínimo 8 caracteres):</label>
+                            <input type="password" id="symmetric-key" placeholder="Ingresa clave secreta" 
+                                   class="w-full p-3 bg-gray-700 border border-gray-600 rounded text-white mb-4">
+                            
+                            <button onclick="simulateSymmetricEncryption()" 
+                                    class="w-full py-3 bg-cyan-600 hover:bg-cyan-700 rounded font-semibold transition-all">
+                                <i class="fas fa-lock mr-2"></i>Cifrar Texto
+                            </button>
+                        </div>
+                        <div class="bg-gray-700 rounded-lg p-4">
+                            <h4 class="font-semibold text-cyan-300 mb-2">Resultado:</h4>
+                            <div id="encryption-result" class="text-gray-300 font-mono text-sm bg-gray-800 p-3 rounded min-h-20">
+                                El texto cifrado aparecerá aquí...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ejercicio 3: Modos de Cifrado -->
+                <div id="ejercicio3" class="bg-gray-800 rounded-lg p-8 mb-8 border border-cyan-500/20">
+                    <div class="flex items-center mb-6">
+                        <span class="bg-cyan-600 text-white px-3 py-1 rounded-full text-sm font-semibold mr-4">Ejercicio 3</span>
+                        <h3 class="text-2xl font-semibold text-cyan-300">Comparación de Modos de Cifrado</h3>
+                    </div>
+                    <p class="text-gray-300 mb-6">
+                        Observa cómo diferentes modos de cifrado afectan la seguridad:
+                    </p>
+                    <div class="grid lg:grid-cols-2 gap-8">
+                        <div>
+                            <label class="block text-gray-300 mb-2">Texto original:</label>
+                            <textarea id="original-text" rows="3" placeholder="Ingresa texto para comparar modos" 
+                                      class="w-full p-3 bg-gray-700 border border-gray-600 rounded text-white mb-4"></textarea>
+                            
+                            <div class="grid grid-cols-2 gap-3 mb-4">
+                                <button onclick="compareMode('ECB')" class="py-2 bg-red-600 hover:bg-red-700 rounded font-semibold transition-all">
+                                    Modo ECB
+                                </button>
+                                <button onclick="compareMode('CBC')" class="py-2 bg-green-600 hover:bg-green-700 rounded font-semibold transition-all">
+                                    Modo CBC
+                                </button>
+                            </div>
+                        </div>
+                        <div id="mode-comparison" class="bg-gray-700 rounded-lg p-4">
+                            <h4 class="font-semibold text-cyan-300 mb-2">Comparación:</h4>
+                            <div class="text-gray-400 text-sm">
+                                Selecciona un modo para ver la comparación...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ejercicio 4: Cifrado Asimétrico -->
+                <div id="ejercicio4" class="bg-gray-800 rounded-lg p-8 mb-8 border border-cyan-500/20">
+                    <div class="flex items-center mb-6">
+                        <span class="bg-cyan-600 text-white px-3 py-1 rounded-full text-sm font-semibold mr-4">Ejercicio 4</span>
+                        <h3 class="text-2xl font-semibold text-cyan-300">Cifrado Asimétrico: Confianza y Autenticación</h3>
+                    </div>
+                    <p class="text-gray-300 mb-6">
+                        El cifrado asimétrico resuelve el problema del intercambio de claves. Cada entidad tiene un par de claves: una pública y una privada.
+                    </p>
+                    
+                    <div class="grid lg:grid-cols-2 gap-8 mb-8">
+                        <div class="bg-gray-700 rounded-lg p-6 text-center border border-blue-500/30">
+                            <i class="fas fa-key text-4xl text-blue-400 mb-4"></i>
+                            <h4 class="text-lg font-semibold text-blue-300 mb-2">Clave Pública</h4>
+                            <p class="text-gray-400 text-sm">Se comparte libremente. Se usa para cifrar o verificar firmas.</p>
+                        </div>
+                        <div class="bg-gray-700 rounded-lg p-6 text-center border border-purple-500/30">
+                            <i class="fas fa-user-secret text-4xl text-purple-400 mb-4"></i>
+                            <h4 class="text-lg font-semibold text-purple-300 mb-2">Clave Privada</h4>
+                            <p class="text-gray-400 text-sm">Se mantiene en secreto. Se usa para descifrar o firmar.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-700 rounded-lg p-6 mb-6">
+                        <h4 class="text-lg font-semibold text-cyan-300 mb-4">Comparación de Algoritmos Asimétricos:</h4>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-gray-800 rounded p-4 border border-blue-500">
+                                <h5 class="font-semibold text-blue-400 mb-2">RSA</h5>
+                                <p class="text-gray-300 text-sm">El más común y versátil, pero más lento. Útil para cifrado y firmas.</p>
+                            </div>
+                            <div class="bg-gray-800 rounded p-4 border border-green-500">
+                                <h5 class="font-semibold text-green-400 mb-2">ECC</h5>
+                                <p class="text-gray-300 text-sm">Misma seguridad con claves más pequeñas. Más eficiente que RSA.</p>
+                            </div>
+                            <div class="bg-gray-800 rounded p-4 border border-yellow-500">
+                                <h5 class="font-semibold text-yellow-400 mb-2">ECDHE</h5>
+                                <p class="text-gray-300 text-sm">Intercambio de claves efímero. Proporciona Perfect Forward Secrecy.</p>
+                            </div>
+                            <div class="bg-gray-800 rounded p-4 border border-purple-500">
+                                <h5 class="font-semibold text-purple-400 mb-2">ECDSA / EdDSA</h5>
+                                <p class="text-gray-300 text-sm">Firma digital eficiente. Más rápido que RSA para firmar.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-700 rounded-lg p-6">
+                        <h4 class="text-lg font-semibold text-cyan-300 mb-4">Actividad: Relaciona el algoritmo con su propósito principal</h4>
+                        <div class="space-y-3">
+                            <button onclick="matchAlgorithm('rsa', 'firma')" class="w-full text-left p-3 bg-gray-600 hover:bg-gray-500 rounded transition-all">
+                                <strong>RSA:</strong> Firma digital
+                            </button>
+                            <button onclick="matchAlgorithm('ecdhe', 'intercambio')" class="w-full text-left p-3 bg-gray-600 hover:bg-gray-500 rounded transition-all">
+                                <strong>ECDHE:</strong> Intercambio de claves
+                            </button>
+                            <button onclick="matchAlgorithm('ecc', 'autenticacion')" class="w-full text-left p-3 bg-gray-600 hover:bg-gray-500 rounded transition-all">
+                                <strong>ECC:</strong> Autenticación
+                            </button>
+                            <button onclick="matchAlgorithm('rsa', 'proteccion')" class="w-full text-left p-3 bg-gray-600 hover:bg-gray-500 rounded transition-all">
+                                <strong>RSA:</strong> Protección de secretos pequeños
+                            </button>
+                        </div>
+                        <div id="algorithm-result" class="hidden mt-4 p-4 bg-green-900/30 border border-green-500/30 rounded">
+                            <div class="text-green-400 font-semibold mb-2">Asignaciones correctas:</div>
+                            <ul class="text-gray-300 text-sm space-y-1">
+                                <li>• RSA: Firma digital y protección de secretos pequeños</li>
+                                <li>• ECC: Autenticación con claves más pequeñas</li>
+                                <li>• ECDHE: Intercambio de claves para Perfect Forward Secrecy</li>
+                                <li>• ECDSA: Firma digital eficiente</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ejercicio 5: TLS 1.3 y PFS -->
+                <div id="ejercicio5" class="bg-gray-800 rounded-lg p-8 mb-8 border border-cyan-500/20">
+                    <div class="flex items-center mb-6">
+                        <span class="bg-cyan-600 text-white px-3 py-1 rounded-full text-sm font-semibold mr-4">Ejercicio 5</span>
+                        <h3 class="text-2xl font-semibold text-cyan-300">TLS 1.3 y Perfect Forward Secrecy</h3>
+                    </div>
+                    <p class="text-gray-300 mb-6">
+                        TLS 1.3 es el protocolo moderno que protege la comunicación web. Perfect Forward Secrecy garantiza que el compromiso de una clave no afecte a sesiones pasadas.
+                    </p>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mb-8">
+                        <div class="bg-gray-700 rounded-lg p-6 border border-blue-500/30">
+                            <div class="text-center mb-4">
+                                <i class="fas fa-shield-alt text-3xl text-blue-400"></i>
+                            </div>
+                            <h4 class="text-lg font-semibold text-blue-300 text-center mb-2">TLS 1.3</h4>
+                            <p class="text-gray-400 text-sm text-center">Protocolo moderno que protege la comunicación cliente-servidor con cifrado de extremo a extremo.</p>
+                        </div>
+                        <div class="bg-gray-700 rounded-lg p-6 border border-green-500/30">
+                            <div class="text-center mb-4">
+                                <i class="fas fa-key text-3xl text-green-400"></i>
+                            </div>
+                            <h4 class="text-lg font-semibold text-green-300 text-center mb-2">Perfect Forward Secrecy</h4>
+                            <p class="text-gray-400 text-sm text-center">Garantiza que el compromiso de una clave no afecte a sesiones pasadas o futuras.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-700 rounded-lg p-6 border border-cyan-500/30">
+                        <h4 class="text-lg font-semibold text-cyan-300 mb-4">
+                            <i class="fas fa-question-circle text-yellow-400 mr-2"></i>
+                            Pregunta de seguridad:
+                        </h4>
+                        <p class="text-gray-300 mb-6 text-lg">
+                            Si un atacante roba mañana la clave privada de un servidor, ¿podría descifrar las sesiones capturadas ayer?
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <button onclick="checkPFS(true)" class="py-3 px-6 bg-red-600 hover:bg-red-700 rounded-lg font-semibold transition-all">
+                                Sí, podría descifrarlas
+                            </button>
+                            <button onclick="checkPFS(false)" class="py-3 px-6 bg-green-600 hover:bg-green-700 rounded-lg font-semibold transition-all">
+                                No, no podría descifrarlas
+                            </button>
+                        </div>
+                        <div id="pfs-result" class="hidden mt-4">
+                            <div class="bg-green-900/30 border border-green-500/30 rounded p-4">
+                                <div class="text-green-400 font-semibold mb-2">¡Respuesta correcta!</div>
+                                <p class="text-gray-300 text-sm">
+                                    Con PFS (Perfect Forward Secrecy), cada sesión usa claves efímeras generadas con ECDHE. Incluso si la clave privada del certificado es comprometida, las sesiones pasadas permanecen seguras.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 12: Laboratorio 1 -->
+    <section id="laboratorio1" class="py-20 bg-gradient-to-r from-gray-800 to-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <i class="fas fa-flask text-4xl text-cyan-400 mb-4"></i>
+                    <h2 class="text-4xl font-bold mb-4 text-cyan-300">Laboratorio 1</h2>
+                    <p class="text-xl text-gray-400">Hash y Firma Digital con OpenSSL</p>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg p-8 border border-cyan-500/20 mb-8">
+                    <h3 class="text-2xl font-semibold text-cyan-300 mb-6">Objetivo</h3>
+                    <p class="text-gray-300 mb-6">
+                        Aprender a crear y verificar firmas digitales usando OpenSSL, comprendiendo la relación entre 
+                        claves privadas/públicas y la importancia del hash en el proceso.
+                    </p>
+
+                    <div class="bg-yellow-900/20 border border-yellow-500/30 rounded-lg p-4 mb-6">
+                        <div class="flex items-center mb-2">
+                            <i class="fas fa-exclamation-triangle text-yellow-400 mr-2"></i>
+                            <span class="text-yellow-300 font-semibold">Requisitos</span>
+                        </div>
+                        <p class="text-gray-300 text-sm">
+                            Asegúrate de tener OpenSSL instalado en tu sistema. Puedes verificar con: 
+                            <code class="bg-gray-700 px-2 py-1 rounded">openssl version</code>
+                        </p>
+                    </div>
+
+                    <div class="space-y-8">
+                        <!-- Paso 1 -->
+                        <div class="bg-gray-700 rounded-lg p-6">
+                            <div class="flex items-center mb-4">
+                                <span class="bg-cyan-600 text-white px-3 py-1 rounded-full text-sm font-semibold mr-3">Paso 1</span>
+                                <h4 class="text-lg font-semibold text-cyan-300">Crear documento de prueba</h4>
+                            </div>
+                            <p class="text-gray-300 mb-4">Primero, crea un documento de texto simple:</p>
+                            <div class="bg-gray-900 rounded p-4 font-mono text-sm">
+                                <button onclick="copyToClipboard('echo')" class="float-right text-cyan-400 hover:text-cyan-300">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                                <code id="echo">echo "Documento de prueba para firma digital" > documento.txt</code>
+                            </div>
+                        </div>
+
+                        <!-- Paso 2 -->
+                        <div class="bg-gray-700 rounded-lg p-6">
+                            <div class="flex items-center mb-4">
+                                <span class="bg-cyan-600 text-white px-3 py-1 rounded-full text-sm font-semibold mr-3">Paso 2</span>
+                                <h4 class="text-lg font-semibold text-cyan-300">Generar par de claves RSA</h4>
+                            </div>
+                            <p class="text-gray-300 mb-4">Crea una clave privada y extrae la clave pública:</p>
+                            <div class="space-y-3">
+                                <div class="bg-gray-900 rounded p-4 font-mono text-sm">
+                                    <button onclick="copyToClipboard('genpkey')" class="float-right text-cyan-400 hover:text-cyan-300">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                    <code id="genpkey">openssl genpkey -algorithm RSA -out private_key.pem -pkeyopt rsa_keygen_bits:2048</code>
+                                </div>
+                                <div class="bg-gray-900 rounded p-4 font-mono text-sm">
+                                    <button onclick="copyToClipboard('pubout')" class="float-right text-cyan-400 hover:text-cyan-300">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                    <code id="pubout">openssl pkey -in private_key.pem -pubout -out public_key.pem</code>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Paso 3 -->
+                        <div class="bg-gray-700 rounded-lg p-6">
+                            <div class="flex items-center mb-4">
+                                <span class="bg-cyan-600 text-white px-3 py-1 rounded-full text-sm font-semibold mr-3">Paso 3</span>
+                                <h4 class="text-lg font-semibold text-cyan-300">Firmar el documento</h4>
+                            </div>
+                            <p class="text-gray-300 mb-4">Crea una firma digital del documento usando SHA-256:</p>
+                            <div class="bg-gray-900 rounded p-4 font-mono text-sm">
+                                <button onclick="copyToClipboard('sign')" class="float-right text-cyan-400 hover:text-cyan-300">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                                <code id="sign">openssl dgst -sha256 -sign private_key.pem -out documento.sig documento.txt</code>
+                            </div>
+                        </div>
+
+                        <!-- Paso 4 -->
+                        <div class="bg-gray-700 rounded-lg p-6">
+                            <div class="flex items-center mb-4">
+                                <span class="bg-cyan-600 text-white px-3 py-1 rounded-full text-sm font-semibold mr-3">Paso 4</span>
+                                <h4 class="text-lg font-semibold text-cyan-300">Verificar la firma</h4>
+                            </div>
+                            <p class="text-gray-300 mb-4">Verifica que la firma es válida usando la clave pública:</p>
+                            <div class="bg-gray-900 rounded p-4 font-mono text-sm">
+                                <button onclick="copyToClipboard('verify')" class="float-right text-cyan-400 hover:text-cyan-300">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                                <code id="verify">openssl dgst -sha256 -verify public_key.pem -signature documento.sig documento.txt</code>
+                            </div>
+                            <div class="mt-4 p-3 bg-green-900/20 border border-green-500/30 rounded">
+                                <p class="text-green-300 text-sm">
+                                    <i class="fas fa-check-circle mr-2"></i>
+                                    Si la firma es válida, verás: "Verified OK"
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Simulador interactivo -->
+                    <div class="mt-8 bg-gray-700 rounded-lg p-6 border border-cyan-500/30">
+                        <h4 class="text-lg font-semibold text-cyan-300 mb-4">Simulador de Firma Digital</h4>
+                        <div class="grid lg:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-300 mb-2">Mensaje a firmar:</label>
+                                <textarea id="sign-message" rows="3" placeholder="Ingresa un mensaje para firmar" 
+                                          class="w-full p-3 bg-gray-800 border border-gray-600 rounded text-white"></textarea>
+                                <button onclick="simulateDigitalSignature()" class="mt-3 w-full py-2 bg-cyan-600 hover:bg-cyan-700 rounded font-semibold transition-all">
+                                    Firmar Mensaje
+                                </button>
+                            </div>
+                            <div id="signature-result" class="bg-gray-800 rounded p-4">
+                                <p class="text-gray-400 text-sm">El resultado de la firma aparecerá aquí...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 13: Laboratorio 2 -->
+    <section id="laboratorio2" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <i class="fas fa-certificate text-4xl text-cyan-400 mb-4"></i>
+                    <h2 class="text-4xl font-bold mb-4 text-cyan-300">Laboratorio 2</h2>
+                    <p class="text-xl text-gray-400">Análisis de Certificado HTTPS Real</p>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg p-8 border border-cyan-500/20 mb-8">
+                    <h3 class="text-2xl font-semibold text-cyan-300 mb-6">Objetivo</h3>
+                    <p class="text-gray-300 mb-6">
+                        Analizar los certificados TLS de sitios web reales, entendiendo su estructura, 
+                        cadena de confianza y cómo se implementa HTTPS en la práctica.
+                    </p>
+
+                    <div class="space-y-8">
+                        <!-- Paso 1 -->
+                        <div class="bg-gray-700 rounded-lg p-6">
+                            <div class="flex items-center mb-4">
+                                <span class="bg-cyan-600 text-white px-3 py-1 rounded-full text-sm font-semibold mr-3">Paso 1</span>
+                                <h4 class="text-lg font-semibold text-cyan-300">Conectar y obtener certificados</h4>
+                            </div>
+                            <p class="text-gray-300 mb-4">Conéctate a un sitio web y obtén su certificado:</p>
+                            <div class="bg-gray-900 rounded p-4 font-mono text-sm mb-3">
+                                <button onclick="copyToClipboard('sclient')" class="float-right text-cyan-400 hover:text-cyan-300">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                                <code id="sclient">openssl s_client -connect www.google.com:443 -servername www.google.com -showcerts</code>
+                            </div>
+                            <p class="text-gray-400 text-sm">
+                                Guarda el certificado (entre -----BEGIN CERTIFICATE----- y -----END CERTIFICATE-----) en un archivo servidor.pem
+                            </p>
+                        </div>
+
+                        <!-- Paso 2 -->
+                        <div class="bg-gray-700 rounded-lg p-6">
+                            <div class="flex items-center mb-4">
+                                <span class="bg-cyan-600 text-white px-3 py-1 rounded-full text-sm font-semibold mr-3">Paso 2</span>
+                                <h4 class="text-lg font-semibold text-cyan-300">Analizar el certificado</h4>
+                            </div>
+                            <p class="text-gray-300 mb-4">Examina los detalles del certificado:</p>
+                            <div class="bg-gray-900 rounded p-4 font-mono text-sm">
+                                <button onclick="copyToClipboard('x509-text')" class="float-right text-cyan-400 hover:text-cyan-300">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                                <code id="x509-text">openssl x509 -in servidor.pem -text -noout</code>
+                            </div>
+                        </div>
+
+                        <!-- Paso 3 -->
+                        <div class="bg-gray-700 rounded-lg p-6">
+                            <div class="flex items-center mb-4">
+                                <span class="bg-cyan-600 text-white px-3 py-1 rounded-full text-sm font-semibold mr-3">Paso 3</span>
+                                <h4 class="text-lg font-semibold text-cyan-300">Verificar propósitos del certificado</h4>
+                            </div>
+                            <p class="text-gray-300 mb-4">Consulta para qué está autorizado este certificado:</p>
+                            <div class="bg-gray-900 rounded p-4 font-mono text-sm">
+                                <button onclick="copyToClipboard('x509-purpose')" class="float-right text-cyan-400 hover:text-cyan-300">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                                <code id="x509-purpose">openssl x509 -in servidor.pem -noout -purpose</code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analizador de certificados interactivo -->
+                    <div class="mt-8 bg-gray-700 rounded-lg p-6 border border-cyan-500/30">
+                        <h4 class="text-lg font-semibold text-cyan-300 mb-4">Analizador de Certificados</h4>
+                        <div class="grid lg:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-300 mb-2">Sitio web a analizar:</label>
+                                <input type="text" id="website-url" placeholder="www.ejemplo.com" 
+                                       class="w-full p-3 bg-gray-800 border border-gray-600 rounded text-white mb-4">
+                                <button onclick="analyzeCertificate()" class="w-full py-2 bg-cyan-600 hover:bg-cyan-700 rounded font-semibold transition-all">
+                                    Analizar Certificado
+                                </button>
+                            </div>
+                            <div id="certificate-analysis" class="bg-gray-800 rounded p-4">
+                                <p class="text-gray-400 text-sm">El análisis del certificado aparecerá aquí...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 14: Caso Práctico -->
+    <section id="caso-practico" class="py-20 bg-gradient-to-r from-gray-900 to-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <i class="fas fa-exclamation-triangle text-4xl text-red-400 mb-4"></i>
+                    <h2 class="text-4xl font-bold mb-4 text-red-300">Caso Práctico</h2>
+                    <p class="text-xl text-gray-400">Criptografía Fuerte, Implementación Débil</p>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg p-8 border border-red-500/20 mb-8">
+                    <h3 class="text-2xl font-semibold text-red-300 mb-6">Empresa "TechCorp" - Criptografía mal implementada</h3>
+                    
+                    <div class="grid lg:grid-cols-2 gap-8 mb-8">
+                        <div class="bg-green-900/20 border border-green-500/30 rounded-lg p-6">
+                            <h4 class="text-lg font-semibold text-green-400 mb-4">
+                                <i class="fas fa-check-circle mr-2"></i>Lo que hace bien:
+                            </h4>
+                            <ul class="text-gray-300 text-sm space-y-2">
+                                <li>✅ Usa HTTPS en todos los sitios web</li>
+                                <li>✅ Cifra las bases de datos sensibles</li>
+                                <li>✅ Implementa certificados TLS válidos</li>
+                                <li>✅ Firma el software que distribuye</li>
+                                <li>✅ Usa algoritmos modernos (AES-256, SHA-256)</li>
+                            </ul>
+                        </div>
+                        <div class="bg-red-900/20 border border-red-500/30 rounded-lg p-6">
+                            <h4 class="text-lg font-semibold text-red-400 mb-4">
+                                <i class="fas fa-times-circle mr-2"></i>Lo que hace mal:
+                            </h4>
+                            <ul class="text-gray-300 text-sm space-y-2">
+                                <li>❌ Claves privadas hardcodeadas en el código fuente</li>
+                                <li>❌ Reutiliza secretos entre ambientes (dev, prod)</li>
+                                <li>❌ Certificados sin monitoreo de expiración</li>
+                                <li>❌ No valida correctamente la cadena de confianza</li>
+                                <li>❌ Usa modo ECB para cifrado de archivos</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-yellow-900/20 border border-yellow-500/30 rounded-lg p-6">
+                        <h4 class="text-lg font-semibold text-yellow-400 mb-4">
+                            <i class="fas fa-brain mr-2"></i>Reflexión final:
+                        </h4>
+                        <div class="text-gray-300 text-lg leading-relaxed">
+                            <p class="mb-4">
+                                <strong>El problema está en la implementación, no en los algoritmos.</strong>
+                            </p>
+                            <p class="mb-4">
+                                La criptografía más fuerte puede ser debilitada por errores de implementación:
+                            </p>
+                            <ul class="text-gray-400 text-sm space-y-1 mb-4">
+                                <li>• Gestión inadecuada de claves (almacenamiento, rotación)</li>
+                                <li>• Implementación de modos de cifrado débiles (ECB)</li>
+                                <li>• Falta de validación de certificados y cadenas de confianza</li>
+                                <li>• Reutilización de valores que deben ser únicos (IVs, nonces)</li>
+                                <li>• Hardcodeo de secretos en el código</li>
+                            </ul>
+                            <p class="text-yellow-300 font-semibold">
+                                La seguridad depende tanto del algoritmo como del método, modo de operación, gestión de claves y validación de confianza.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 15: Buenas Prácticas -->
+    <section id="buenas-practicas" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <i class="fas fa-check-circle text-4xl text-green-400 mb-4"></i>
+                    <h2 class="text-4xl font-bold mb-4 text-green-300">Buenas Prácticas</h2>
+                    <p class="text-xl text-gray-400">Para no debilitar la criptografía</p>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg p-8 border border-green-500/20">
+                    <div class="grid lg:grid-cols-2 gap-8 mb-8">
+                        <div class="bg-red-900/20 border border-red-500/30 rounded-lg p-6">
+                            <h3 class="text-xl font-semibold text-red-400 mb-4">
+                                <i class="fas fa-times-circle mr-2"></i>Qué evitar:
+                            </h3>
+                            <ul class="text-gray-300 text-sm space-y-3">
+                                <li class="flex items-start space-x-2">
+                                    <i class="fas fa-exclamation-triangle text-red-400 mt-1 text-xs"></i>
+                                    <span>No basta con decir "usamos AES" - especifica el modo</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <i class="fas fa-exclamation-triangle text-red-400 mt-1 text-xs"></i>
+                                    <span>No uses ECB para cifrado de datos sensibles</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <i class="fas fa-exclamation-triangle text-red-400 mt-1 text-xs"></i>
+                                    <span>No reutilices IVs o nonces con la misma clave</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <i class="fas fa-exclamation-triangle text-red-400 mt-1 text-xs"></i>
+                                    <span>No hardcodees claves en el código fuente</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <i class="fas fa-exclamation-triangle text-red-400 mt-1 text-xs"></i>
+                                    <span>No uses algoritmos obsoletos (MD5, SHA1, DES)</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="bg-green-900/20 border border-green-500/30 rounded-lg p-6">
+                            <h3 class="text-xl font-semibold text-green-400 mb-4">
+                                <i class="fas fa-check-circle mr-2"></i>Qué hacer:
+                            </h3>
+                            <ul class="text-gray-300 text-sm space-y-3">
+                                <li class="flex items-start space-x-2">
+                                    <i class="fas fa-check text-green-400 mt-1 text-xs"></i>
+                                    <span>Prefiere GCM cuando aplique (autenticación incluida)</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <i class="fas fa-check text-green-400 mt-1 text-xs"></i>
+                                    <span>Separa claves por ambiente (desarrollo, producción)</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <i class="fas fa-check text-green-400 mt-1 text-xs"></i>
+                                    <span>Rota secretos regularmente (claves, certificados)</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <i class="fas fa-check text-green-400 mt-1 text-xs"></i>
+                                    <span>Usa KMS/HSM cuando sea posible para proteger claves</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <i class="fas fa-check text-green-400 mt-1 text-xs"></i>
+                                    <span>Valida siempre cadenas de certificación completas</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-blue-900/20 border border-blue-500/30 rounded-lg p-6">
+                        <h4 class="text-xl font-semibold text-blue-400 mb-4">
+                            <i class="fas fa-lightbulb mr-2"></i>Conclusión final
+                        </h4>
+                        <p class="text-gray-300 text-lg leading-relaxed">
+                            <strong class="text-blue-300">La criptografía no depende solo del algoritmo; depende también del método, del modo de operación, de la calidad del azar, de la gestión de claves y de la validación de confianza.</strong>
+                        </p>
+                        <div class="mt-4 p-4 bg-gray-900 rounded border border-gray-700">
+                            <p class="text-gray-400 text-sm italic">
+                                "Un sistema criptográfico es tan fuerte como su eslabón más débil, y ese eslabón suele ser la implementación, no el algoritmo."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 16: Cierre -->
+    <section id="cierre" class="py-20 bg-gradient-to-r from-gray-900 to-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="mb-8">
+                    <i class="fas fa-graduation-cap text-5xl text-cyan-400 mb-4 animate-pulse"></i>
+                    <h2 class="text-4xl font-bold mb-4 text-cyan-300">Conclusión del Laboratorio</h2>
+                </div>
+                
+                <div class="bg-gradient-to-r from-cyan-900/30 to-blue-900/30 p-8 rounded-lg border border-cyan-500/30 mb-8">
+                    <p class="text-xl text-gray-300 leading-relaxed mb-6">
+                        <strong class="text-cyan-400">La criptografía no depende solo del algoritmo; depende también del método, del modo de operación, de la calidad del azar, de la gestión de claves y de la validación de confianza.</strong>
+                    </p>
+                    <div class="grid md:grid-cols-3 gap-6 mt-8">
+                        <div class="text-center p-4 bg-gray-800 rounded-lg border border-gray-700">
+                            <i class="fas fa-tools text-2xl text-cyan-400 mb-3"></i>
+                            <h4 class="font-semibold text-cyan-300 mb-2">Herramientas Dominadas</h4>
+                            <p class="text-gray-400 text-sm">OpenSSL, análisis de certificados, firmas digitales</p>
+                        </div>
+                        <div class="text-center p-4 bg-gray-800 rounded-lg border border-gray-700">
+                            <i class="fas fa-shield-alt text-2xl text-green-400 mb-3"></i>
+                            <h4 class="font-semibold text-green-300 mb-2">Conceptos Claros</h4>
+                            <p class="text-gray-400 text-sm">Hash, cifrado, firmas, modos de operación</p>
+                        </div>
+                        <div class="text-center p-4 bg-gray-800 rounded-lg border border-gray-700">
+                            <i class="fas fa-bug text-2xl text-red-400 mb-3"></i>
+                            <h4 class="font-semibold text-red-300 mb-2">Errores Comunes</h4>
+                            <p class="text-gray-400 text-sm">ECB, claves hardcodeadas, mala gestión</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-800 p-8 rounded-lg border border-gray-700">
+                    <h3 class="text-2xl font-semibold text-white mb-4">
+                        <i class="fas fa-heart mr-2 text-red-400"></i>
+                        ¡Gracias por completar este laboratorio interactivo de criptografía aplicada!
+                    </h3>
+                    <p class="text-gray-300 text-lg mb-6">
+                        Ahora tienes las herramientas prácticas para entender y aplicar conceptos de criptografía en sistemas reales. 
+                        Recuerda: la teoría es importante, pero la práctica te hace un mejor profesional de la seguridad.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="scrollToSection('inicio')" class="px-6 py-3 bg-cyan-600 hover:bg-cyan-700 rounded-lg font-semibold transition-all">
+                            <i class="fas fa-home mr-2"></i>Volver al Inicio
+                        </button>
+                        <button onclick="window.print()" class="px-6 py-3 border border-cyan-500 text-cyan-400 hover:bg-cyan-500 hover:text-gray-900 rounded-lg font-semibold transition-all">
+                            <i class="fas fa-download mr-2"></i>Descargar PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-12 border-t border-gray-800">
+        <div class="container mx-auto px-4 text-center">
+            <div class="mb-8">
+                <i class="fas fa-lock text-4xl text-cyan-400 mb-4"></i>
+                <h3 class="text-2xl font-bold text-white mb-2">Laboratorio de Criptografía Aplicada</h3>
+                <p class="text-gray-400">Preespecialidad en Ciberseguridad Aplicada</p>
+            </div>
+            <div class="border-t border-gray-800 pt-8">
+                <p class="text-gray-500 text-sm">
+                    © 2024 - Experiencia educativa hands-on de criptografía | 
+                    <span class="text-cyan-400">Seguridad en la práctica</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sección 12: Laboratorio 1 -->
+    <section id="laboratorio1" class="py-20 bg-gradient-to-r from-gray-800 to-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <i class="fas fa-flask text-4xl text-cyan-400 mb-4"></i>
+                    <h2 class="text-4xl font-bold mb-4 text-cyan-300">Laboratorio 1</h2>
+                    <p class="text-xl text-gray-400">Hash y Firma Digital con OpenSSL</p>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg p-8 border border-cyan-500/20 mb-8">
+                    <h3 class="text-2xl font-semibold text-cyan-300 mb-6">Objetivo</h3>
+                    <p class="text-gray-300 mb-6">
+                        Aprender a crear y verificar firmas digitales usando OpenSSL, comprendiendo la relación entre 
+                        claves privadas/públicas y la importancia del hash en el proceso.
+                    </p>
+
+                    <div class="bg-yellow-900/20 border border-yellow-500/30 rounded-lg p-4 mb-6">
+                        <div class="flex items-center mb-2">
+                            <i class="fas fa-exclamation-triangle text-yellow-400 mr-2"></i>
+                            <span class="text-yellow-300 font-semibold">Requisitos</span>
+                        </div>
+                        <p class="text-gray-300 text-sm">
+                            Asegúrate de tener OpenSSL instalado en tu sistema. Puedes verificar con: 
+                            <code class="bg-gray-700 px-2 py-1 rounded">openssl version</code>
+                        </p>
+                    </div>
+
+                    <div class="space-y-8">
+                        <!-- Paso 1 -->
+                        <div class="bg-gray-700 rounded-lg p-6">
+                            <div class="flex items-center mb-4">
+                                <span class="bg-cyan-600 text-white px-3 py-1 rounded-full text-sm font-semibold mr-3">Paso 1</span>
+                                <h4 class="text-lg font-semibold text-cyan-300">Crear documento de prueba</h4>
+                            </div>
+                            <p class="text-gray-300 mb-4">Primero, crea un documento de texto simple:</p>
+                            <div class="bg-gray-900 rounded p-4 font-mono text-sm">
+                                <button onclick="copyToClipboard('echo')" class="float-right text-cyan-400 hover:text-cyan-300">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                                <code id="echo">echo "Documento de prueba para firma digital" > documento.txt</code>
+                            </div>
+                        </div>
+
+                        <!-- Paso 2 -->
+                        <div class="bg-gray-700 rounded-lg p-6">
+                            <div class="flex items-center mb-4">
+                                <span class="bg-cyan-600 text-white px-3 py-1 rounded-full text-sm font-semibold mr-3">Paso 2</span>
+                                <h4 class="text-lg font-semibold text-cyan-300">Generar par de claves RSA</h4>
+                            </div>
+                            <p class="text-gray-300 mb-4">Crea una clave privada y extrae la clave pública:</p>
+                            <div class="space-y-3">
+                                <div class="bg-gray-900 rounded p-4 font-mono text-sm">
+                                    <button onclick="copyToClipboard('genpkey')" class="float-right text-cyan-400 hover:text-cyan-300">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                    <code id="genpkey">openssl genpkey -algorithm RSA -out private_key.pem -pkeyopt rsa_keygen_bits:2048</code>
+                                </div>
+                                <div class="bg-gray-900 rounded p-4 font-mono text-sm">
+                                    <button onclick="copyToClipboard('pubout')" class="float-right text-cyan-400 hover:text-cyan-300">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                    <code id="pubout">openssl pkey -in private_key.pem -pubout -out public_key.pem</code>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Paso 3 -->
+                        <div class="bg-gray-700 rounded-lg p-6">
+                            <div class="flex items-center mb-4">
+                                <span class="bg-cyan-600 text-white px-3 py-1 rounded-full text-sm font-semibold mr-3">Paso 3</span>
+                                <h4 class="text-lg font-semibold text-cyan-300">Firmar el documento</h4>
+                            </div>
+                            <p class="text-gray-300 mb-4">Crea una firma digital del documento usando SHA-256:</p>
+                            <div class="bg-gray-900 rounded p-4 font-mono text-sm">
+                                <button onclick="copyToClipboard('sign')" class="float-right text-cyan-400 hover:text-cyan-300">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                                <code id="sign">openssl dgst -sha256 -sign private_key.pem -out documento.sig documento.txt</code>
+                            </div>
+                        </div>
+
+                        <!-- Paso 4 -->
+                        <div class="bg-gray-700 rounded-lg p-6">
+                            <div class="flex items-center mb-4">
+                                <span class="bg-cyan-600 text-white px-3 py-1 rounded-full text-sm font-semibold mr-3">Paso 4</span>
+                                <h4 class="text-lg font-semibold text-cyan-300">Verificar la firma</h4>
+                            </div>
+                            <p class="text-gray-300 mb-4">Verifica que la firma es válida usando la clave pública:</p>
+                            <div class="bg-gray-900 rounded p-4 font-mono text-sm">
+                                <button onclick="copyToClipboard('verify')" class="float-right text-cyan-400 hover:text-cyan-300">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                                <code id="verify">openssl dgst -sha256 -verify public_key.pem -signature documento.sig documento.txt</code>
+                            </div>
+                            <div class="mt-4 p-3 bg-green-900/20 border border-green-500/30 rounded">
+                                <p class="text-green-300 text-sm">
+                                    <i class="fas fa-check-circle mr-2"></i>
+                                    Si la firma es válida, verás: "Verified OK"
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Simulador interactivo -->
+                    <div class="mt-8 bg-gray-700 rounded-lg p-6 border border-cyan-500/30">
+                        <h4 class="text-lg font-semibold text-cyan-300 mb-4">Simulador de Firma Digital</h4>
+                        <div class="grid lg:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-300 mb-2">Mensaje a firmar:</label>
+                                <textarea id="sign-message" rows="3" placeholder="Ingresa un mensaje para firmar" 
+                                          class="w-full p-3 bg-gray-800 border border-gray-600 rounded text-white"></textarea>
+                                <button onclick="simulateDigitalSignature()" class="mt-3 w-full py-2 bg-cyan-600 hover:bg-cyan-700 rounded font-semibold transition-all">
+                                    Firmar Mensaje
+                                </button>
+                            </div>
+                            <div id="signature-result" class="bg-gray-800 rounded p-4">
+                                <p class="text-gray-400 text-sm">El resultado de la firma aparecerá aquí...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 13: Laboratorio 2 -->
+    <section id="laboratorio2" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <i class="fas fa-certificate text-4xl text-cyan-400 mb-4"></i>
+                    <h2 class="text-4xl font-bold mb-4 text-cyan-300">Laboratorio 2</h2>
+                    <p class="text-xl text-gray-400">Análisis de Certificado HTTPS Real</p>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg p-8 border border-cyan-500/20 mb-8">
+                    <h3 class="text-2xl font-semibold text-cyan-300 mb-6">Objetivo</h3>
+                    <p class="text-gray-300 mb-6">
+                        Analizar los certificados TLS de sitios web reales, entendiendo su estructura, 
+                        cadena de confianza y cómo se implementa HTTPS en la práctica.
+                    </p>
+
+                    <div class="space-y-8">
+                        <!-- Paso 1 -->
+                        <div class="bg-gray-700 rounded-lg p-6">
+                            <div class="flex items-center mb-4">
+                                <span class="bg-cyan-600 text-white px-3 py-1 rounded-full text-sm font-semibold mr-3">Paso 1</span>
+                                <h4 class="text-lg font-semibold text-cyan-300">Conectar y obtener certificados</h4>
+                            </div>
+                            <p class="text-gray-300 mb-4">Conéctate a un sitio web y obtén su certificado:</p>
+                            <div class="bg-gray-900 rounded p-4 font-mono text-sm mb-3">
+                                <button onclick="copyToClipboard('sclient')" class="float-right text-cyan-400 hover:text-cyan-300">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                                <code id="sclient">openssl s_client -connect www.google.com:443 -servername www.google.com -showcerts</code>
+                            </div>
+                            <p class="text-gray-400 text-sm">
+                                Guarda el certificado (entre -----BEGIN CERTIFICATE----- y -----END CERTIFICATE-----) en un archivo servidor.pem
+                            </p>
+                        </div>
+
+                        <!-- Paso 2 -->
+                        <div class="bg-gray-700 rounded-lg p-6">
+                            <div class="flex items-center mb-4">
+                                <span class="bg-cyan-600 text-white px-3 py-1 rounded-full text-sm font-semibold mr-3">Paso 2</span>
+                                <h4 class="text-lg font-semibold text-cyan-300">Analizar el certificado</h4>
+                            </div>
+                            <p class="text-gray-300 mb-4">Examina los detalles del certificado:</p>
+                            <div class="bg-gray-900 rounded p-4 font-mono text-sm">
+                                <button onclick="copyToClipboard('x509-text')" class="float-right text-cyan-400 hover:text-cyan-300">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                                <code id="x509-text">openssl x509 -in servidor.pem -text -noout</code>
+                            </div>
+                        </div>
+
+                        <!-- Paso 3 -->
+                        <div class="bg-gray-700 rounded-lg p-6">
+                            <div class="flex items-center mb-4">
+                                <span class="bg-cyan-600 text-white px-3 py-1 rounded-full text-sm font-semibold mr-3">Paso 3</span>
+                                <h4 class="text-lg font-semibold text-cyan-300">Verificar propósitos del certificado</h4>
+                            </div>
+                            <p class="text-gray-300 mb-4">Consulta para qué está autorizado este certificado:</p>
+                            <div class="bg-gray-900 rounded p-4 font-mono text-sm">
+                                <button onclick="copyToClipboard('x509-purpose')" class="float-right text-cyan-400 hover:text-cyan-300">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                                <code id="x509-purpose">openssl x509 -in servidor.pem -noout -purpose</code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analizador de certificados interactivo -->
+                    <div class="mt-8 bg-gray-700 rounded-lg p-6 border border-cyan-500/30">
+                        <h4 class="text-lg font-semibold text-cyan-300 mb-4">Analizador de Certificados</h4>
+                        <div class="grid lg:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-300 mb-2">Sitio web a analizar:</label>
+                                <input type="text" id="website-url" placeholder="www.ejemplo.com" 
+                                       class="w-full p-3 bg-gray-800 border border-gray-600 rounded text-white mb-4">
+                                <button onclick="analyzeCertificate()" class="w-full py-2 bg-cyan-600 hover:bg-cyan-700 rounded font-semibold transition-all">
+                                    Analizar Certificado
+                                </button>
+                            </div>
+                            <div id="certificate-analysis" class="bg-gray-800 rounded p-4">
+                                <p class="text-gray-400 text-sm">El análisis del certificado aparecerá aquí...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 14: Ejercicio 5 - TLS 1.3 y PFS -->
+    <section id="ejercicio5" class="py-20 bg-gradient-to-r from-gray-800 to-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <i class="fas fa-shield-alt text-4xl text-cyan-400 mb-4"></i>
+                    <h2 class="text-4xl font-bold mb-4 text-cyan-300">Ejercicio 5</h2>
+                    <p class="text-xl text-gray-400">TLS 1.3 y Perfect Forward Secrecy</p>
+                </div>
+
+                <div class="bg-gray-800 rounded-lg p-8 border border-cyan-500/20">
+                    <h3 class="text-2xl font-semibold text-cyan-300 mb-6">Comprender cómo se protege el canal</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mb-8">
+                        <div class="bg-gray-700 rounded-lg p-6 border border-blue-500/30">
+                            <div class="text-center mb-4">
+                                <i class="fas fa-shield-alt text-3xl text-blue-400"></i>
+                            </div>
+                            <h4 class="text-lg font-semibold text-blue-300 text-center mb-2">TLS 1.3</h4>
+                            <p class="text-gray-400 text-sm text-center">
+                                Protocolo moderno que protege la comunicación cliente-servidor con cifrado de extremo a extremo.
+                            </p>
+                        </div>
+                        <div class="bg-gray-700 rounded-lg p-6 border border-green-500/30">
+                            <div class="text-center mb-4">
+                                <i class="fas fa-key text-3xl text-green-400"></i>
+                            </div>
+                            <h4 class="text-lg font-semibold text-green-300 text-center mb-2">Perfect Forward Secrecy</h4>
+                            <p class="text-gray-400 text-sm text-center">
+                                Garantiza que el compromiso de una clave no afecte a sesiones pasadas o futuras.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-700 rounded-lg p-6 border border-cyan-500/30 mb-8">
+                        <h4 class="text-lg font-semibold text-cyan-300 mb-4">
+                            <i class="fas fa-question-circle text-red-400 mr-2"></i>
+                            Pregunta de seguridad:
+                        </h4>
+                        <p class="text-gray-300 mb-6 text-lg">
+                            Si un atacante roba mañana la clave privada de un servidor, ¿podría descifrar las sesiones capturadas ayer?
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                            <button onclick="checkPFS(true)" class="py-3 px-6 bg-red-600 hover:bg-red-700 rounded-lg font-semibold transition-all">
+                                Sí, podría descifrarlas
+                            </button>
+                            <button onclick="checkPFS(false)" class="py-3 px-6 bg-green-600 hover:bg-green-700 rounded-lg font-semibold transition-all">
+                                No, no podría descifrarlas
+                            </button>
+                        </div>
+                        <div id="pfs-result" class="hidden">
+                            <div class="bg-green-900/30 border border-green-500/30 rounded-lg p-4">
+                                <div class="text-green-400 font-semibold mb-2">¡Respuesta correcta!</div>
+                                <p class="text-gray-300 text-sm">
+                                    Con PFS (Perfect Forward Secrecy), cada sesión usa claves efímeras generadas con ECDHE. 
+                                    Incluso si la clave privada del certificado es comprometida, las sesiones pasadas permanecen seguras.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secciones restantes continuarán... -->
+
+    <script src="js/main.js"></script>
+</body>
+</html>
